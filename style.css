@@ -1,0 +1,271 @@
+
+/* ページ全体 */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  color: white;
+  text-align: center;
+
+  /* 深海から海面へ向かうグラデーション */
+  background-image: linear-gradient(
+    to bottom,
+    #a8e4e5 0%,
+    #388b9a 35%,
+    #14536b 65%,
+    #061827 100%
+  );
+
+  /* 背景を画面より長くする */
+  background-size: 100% 300vh;
+  background-position: center calc(100% - var(--rise-progress, 0%));
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+  /* 浮上するようになめらかに移動 */
+  transition: background-position 1.2s ease;
+}
+
+/* アプリ全体 */
+.app {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* ヘッダー */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  min-height: 55px;
+}
+
+.app-icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* ToDoのタイトル */
+h1 {
+  font-size: 38px;
+  margin: 0;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+/* 右上の時刻 */
+.current-time {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  font-weight: bold;
+  color: #dceefa;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ToDo入力欄 */
+.todo-form {
+  margin: 30px 0;
+}
+
+.todo-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-row input {
+  width: 230px;
+  max-width: 65%;
+  padding: 8px;
+  border: 1px solid #bfd9eb;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* カテゴリー選択 */
+.category-label {
+  margin-top: 18px;
+}
+
+#todo-category {
+  width: 230px;
+  max-width: 90%;
+  padding: 9px;
+  border: 1px solid #bfd9eb;
+  border-radius: 6px;
+  background: #f3f8fc;
+  color: #355b78;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ボタン */
+button {
+  background-color: #dceefa;
+  color: #355b78;
+  border: 1px solid #bfd9eb;
+  border-radius: 6px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #c7e2f5;
+}
+
+button:active {
+  background-color: #b5d6ed;
+}
+
+/* 一覧の見出し */
+.section-heading {
+  margin-top: 30px;
+}
+
+/* 進行率エリア */
+.progress-container {
+  margin: 20px auto;
+  max-width: 500px;
+  padding: 16px;
+  border: 1px solid rgba(220, 238, 250, 0.35);
+  border-radius: 12px;
+  background: rgba(6, 24, 39, 0.35);
+  box-sizing: border-box;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(220, 238, 250, 0.25);
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: #8ce0df;
+  transition: width 0.6s ease;
+}
+
+/* ToDo一覧 */
+.todo-list {
+  padding: 0;
+  margin: 20px 0;
+  list-style: none;
+}
+
+/* ToDo項目 */
+.todo-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.todo-text {
+  display: inline-block;
+  max-width: 55%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* カテゴリー表示 */
+.todo-category {
+  display: inline-block;
+  background: #dceefa;
+  color: #355b78;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* 完了したToDo */
+.completed .todo-text {
+  text-decoration: line-through;
+  color: #c3ccda;
+}
+
+.completed .todo-category {
+  opacity: 0.65;
+}
+
+/* 削除ボタン */
+.delete-button {
+  margin-left: 4px;
+}
+
+/* ToDoがない場合 */
+.empty-message {
+  text-align: center;
+}
+
+/* フッター */
+footer {
+  margin-top: 32px;
+  font-size: 12px;
+  text-align: center;
+  color: #d0d8e5;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+  body {
+    margin: 15px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .app-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .current-time {
+    font-size: 13px;
+  }
+
+  .todo-item {
+    gap: 6px;
+  }
+
+  .todo-text {
+    max-width: 50%;
+  }
+
+  .progress-container {
+    padding: 12px;
+  }
+}

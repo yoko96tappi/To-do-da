@@ -1,0 +1,101 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>予定管理 ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <img class="app-icon" src="image/todo.svg" alt="メモ帳">
+      <h1>My Schedule</h1>
+      <time id="current-time" class="current-time">--:--:--</time>
+    </header>
+
+    <p class="subtitle">毎日の予定を整理しよう！</p>
+
+    <form id="todo-form" class="todo-form">
+
+      <label for="todo-input">予定の内容</label>
+
+      <div class="form-row">
+        <input
+          id="todo-input"
+          type="text"
+          maxlength="100"
+          placeholder="予定を入力してください"
+          required
+        >
+        <button type="submit">追加</button>
+      </div>
+
+      <label for="todo-category" class="category-label">
+        予定の項目
+      </label>
+
+      <select id="todo-category">
+        <option value="国語">国語</option>
+        <option value="数学">数学</option>
+        <option value="英語">英語</option>
+        <option value="理科">理科</option>
+        <option value="地歴公民">地歴公民</option>
+        <option value="その他" selected>その他</option>
+      </select>
+
+      <label for="todo-date" class="date-label">
+        予定の日付
+      </label>
+
+      <input
+        id="todo-date"
+        type="date"
+        required
+      >
+    </form>
+
+    <section class="todo-section" aria-labelledby="todo-heading">
+
+      <div class="section-heading">
+        <h2 id="todo-heading">予定一覧</h2>
+      </div>
+
+      <!-- 予定進行率 -->
+      <div class="progress-section">
+        <p id="progress-text" class="progress-text">
+          予定進行率 0%
+        </p>
+
+        <div
+          class="progress-bar-background"
+          role="progressbar"
+          aria-label="予定進行率"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progress-bar"
+        >
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <p id="progress-count" class="progress-count">
+          0 / 0 件完了
+        </p>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <p id="empty-message" class="empty-message">
+        予定はありません。
+      </p>
+    </section>
+
+    <footer>
+      データはこのブラウザに保存されます。
+    </footer>
+  </main>
+</body>
+</html>
